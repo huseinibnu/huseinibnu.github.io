@@ -2,8 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Portfolio cards share the same wrapping layout as the Publications section. */
+#portfolio .portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+html,
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Manrope", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 .navbar-fixed {

@@ -20,15 +20,33 @@ const hamburger = document.querySelector('#hamburger');
 const navMenu = document.querySelector('#nav-menu');
 
 hamburger.addEventListener('click', function () {
-  hamburger.classList.toggle('hamburger-active');
-  navMenu.classList.toggle('hidden');
+  const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+  setMenuOpen(!isOpen);
 });
 
-// Klik di luar hamburger
-window.addEventListener('click', function (e) {
-  if (e.target != hamburger && e.target != navMenu) {
-    hamburger.classList.remove('hamburger-active');
-    navMenu.classList.add('hidden');
+function setMenuOpen(isOpen) {
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+  hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  hamburger.classList.toggle('hamburger-active', isOpen);
+  navMenu.classList.toggle('hidden', !isOpen);
+}
+
+document.addEventListener('click', function (event) {
+  if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
+navMenu.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    setMenuOpen(false);
+  });
+});
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    hamburger.focus();
   }
 });
 

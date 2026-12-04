@@ -14,6 +14,10 @@
 
     <link rel="canonical" href="https://huseinibnumahmud.com/">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Husein Ibnu Mahmud - Data Engineer & AI Portfolio">
@@ -29,8 +33,8 @@
     <meta name="twitter:description" content="Data Engineer specializing in AI, machine learning, and healthcare data analytics—building scalable data pipelines and intelligent systems for real-world impact.">
     <meta name="twitter:image" content="https://huseinibnumahmud.com/dist/img/og-banner.png">
 
-    <link href="dist/css/output.css" rel="stylesheet" />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="dist/css/output.css?v=portfolio-publication-grid-20261205-r4" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="icon" type="image/png" sizes="32x32" href="/dist/img/logo.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/dist/img/logo.png">
     <link rel="apple-touch-icon" href="/dist/img/logo.png">
@@ -42,23 +46,14 @@
       }
     </script> -->
     <script>
-      if (localStorage.theme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
+      const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && prefersDarkMode)) {
         document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
       }
     </script>
     <style>
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
       @keyframes blink {
         0%, 100% { opacity: 1; }
         50% { opacity: 0; }
@@ -83,12 +78,120 @@
         width: 100%;
         position: absolute;
         left: 0;
-        bottom: 0;
+        bottom: -1px;
         display: block;
       }
 
       .section-wave-front {
-        height: 74px;
+        height: calc(100% + 1px);
+      }
+
+      @media (max-width: 767px) {
+        #home {
+          padding-bottom: 1rem;
+        }
+
+        #home + section {
+          position: relative;
+          z-index: 1;
+          margin-top: -1px;
+          border-top: 0;
+          box-shadow: none;
+        }
+
+        #home + section::before {
+          content: "";
+          position: absolute;
+          inset: -1px 0 auto;
+          height: 2px;
+          background-color: inherit;
+          pointer-events: none;
+        }
+
+        .section-wave {
+          margin-top: -1px;
+          margin-bottom: 1px;
+        }
+
+        .section-wave + section,
+        .section-wave + footer {
+          position: relative;
+          z-index: 1;
+          margin-top: -2px;
+          border-top: 0;
+          box-shadow: none;
+        }
+
+        .section-wave + section::before,
+        .section-wave + footer::before {
+          content: "";
+          position: absolute;
+          inset: -2px 0 auto;
+          height: 3px;
+          background-color: inherit;
+          pointer-events: none;
+        }
+      }
+
+      #portfolio {
+        scroll-margin-top: 5rem;
+      }
+
+      .project-summary {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+      }
+
+      #portfolio .portfolio-item .group > .relative.overflow-hidden {
+        aspect-ratio: 16 / 9;
+      }
+
+      #portfolio iframe {
+        pointer-events: none;
+      }
+
+      #portfolio .portfolio-item .group > .relative.overflow-hidden > div:first-child:not(.project-action-overlay) {
+        height: 100%;
+      }
+
+      #portfolio .portfolio-item .p-3 > .flex.flex-wrap.gap-2.mb-3 > span:nth-child(n + 5) {
+        display: none;
+      }
+
+      @media (min-width: 768px) and (max-width: 1279px) {
+        #portfolio .portfolio-item {
+          width: 50%;
+        }
+      }
+
+      .project-action-overlay a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      .project-action-overlay {
+        pointer-events: none;
+      }
+
+      .project-action-overlay a {
+        pointer-events: auto;
+      }
+
+      @media (hover: none), (pointer: coarse) {
+        .portfolio-item .project-action-overlay {
+          inset: auto 0.5rem 0.5rem auto;
+          justify-content: flex-end;
+          background: transparent;
+          opacity: 1;
+        }
+      }
+
+      html:not(.aos-ready) [data-aos],
+      html.aos-unavailable [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
       }
 
       @media (min-width: 768px) {
@@ -97,7 +200,22 @@
         }
 
         .section-wave-front {
-          height: 110px;
+          height: calc(100% + 1px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto !important; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+        [data-aos] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
         }
       }
     </style>
@@ -125,7 +243,7 @@
           </div>
 
           <div class="flex items-center px-4">
-            <button id="hamburger" name="hamburger" type="button" class="absolute right-4 block lg:hidden">
+            <button id="hamburger" name="hamburger" type="button" class="absolute right-4 block lg:hidden" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation">
               <span class="hamburger-line origin-top-left transition duration-300 ease-in-out"></span>
               <span class="hamburger-line transition duration-300 ease-in-out"></span>
               <span class="hamburger-line origin-bottom-left transition duration-300 ease-in-out"></span>
@@ -163,8 +281,9 @@
                     </svg>
 
                     <!-- Toggle -->
-                    <input type="checkbox" class="hidden" id="dark-toggle" />
-                    <label for="dark-toggle">
+                    <input type="checkbox" class="sr-only" id="dark-toggle" aria-label="Toggle dark mode" />
+                    <label for="dark-toggle" class="cursor-pointer rounded-full focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+                      <span class="sr-only">Toggle dark mode</span>
                       <div class="flex h-5 w-9 cursor-pointer items-center rounded-full bg-primary p-1">
                         <div class="toggle-circle h-4 w-4 rounded-full bg-white transition duration-300 ease-in-out"></div>
                       </div>
@@ -215,8 +334,9 @@
                           border border-gray-200 dark:border-gray-700
                           bg-gray-100 dark:bg-gray-800">
 
-                <img src="dist/img/profile-ibnu.png"
+                <img src="dist/img/profile-ibnu.webp"
                     alt="Husein Ibnu Mahmud"
+                    width="1024" height="1024" loading="eager" fetchpriority="high"
                     class="w-full h-full object-cover object-top transition duration-500 hover:scale-105" />
               </div>
 
@@ -251,7 +371,7 @@
           <!-- Left (Photo Column) End -->
 
           <!-- Right (Text Column) Start -->
-          <div class="w-full mt-16 self-center px-4 lg:w-1/2" data-aos="fade-down-right" data-aos-duration="1200">
+          <div class="w-full mt-16 self-center px-4 lg:w-1/2" data-aos="fade-down-right" data-aos-duration="700">
             <p class="text-sm font-semibold text-[#8A9CC0] md:text-base">
               Hello and Welcome 🙌, I'm 
             </p>
@@ -265,22 +385,21 @@
             </h2>
             
             <!-- Role / Typewriter -->
-            <div class="flex items-center gap-2 mb-6 opacity-0 animate-[fadeUp_.7s_ease_.95s_forwards]">
+            <div class="flex items-center gap-2 mb-6">
 
               <!-- Dot -->
               <div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div>
 
               <!-- Text -->
               <p class="text-sm md:text-base font-medium min-h-[24px] bg-gradient-to-r from-[#64B3F4] to-blue-500 bg-clip-text text-transparent">
-                <span id="hero-typed-role"></span>
-                <span class="inline-block w-[2px] h-[1em] ml-1 bg-blue-500 animate-[blink_1s_step-end_infinite] "></span>
+                <span id="hero-typed-role">Data Engineer</span>
+                <span class="inline-block w-[2px] h-[1em] ml-1 bg-blue-500 animate-[blink_1s_step-end_infinite]" aria-hidden="true"></span>
               </p>
 
             </div>
 
             <!-- Divider -->
-            <div class="w-30 h-[2px] bg-gradient-to-r from-yellow-400 to-transparent mb-6 
-                        opacity-0 animate-[fadeUp_.7s_ease_1.05s_forwards]">
+            <div class="w-30 h-[2px] bg-gradient-to-r from-yellow-400 to-transparent mb-6">
             </div>
             
             <p class="mb-10 max-w-xl text-sm md:text-base leading-relaxed text-gray-500 dark:text-gray-400">
@@ -332,7 +451,7 @@
       <div class="container">
         <div class="flex flex-wrap">
 
-          <div class="mb-10 w-full px-4 lg:w-1/2" data-aos="fade-up" data-aos-duration="1200">
+          <div class="mb-10 w-full px-4 lg:w-1/2" data-aos="fade-up" data-aos-duration="700">
             <h2 class="text-sm font-semibold text-[#8A9CC0] md:text-base">
               About Me
               <span class="mt-1 block text-2xl font-bold text-dark dark:text-white lg:text-3xl">
@@ -356,7 +475,7 @@
             </p>
           </div>
 
-          <div class="w-full px-4 lg:w-1/2" data-aos="fade-up" data-aos-duration="1200">
+          <div class="w-full px-4 lg:w-1/2" data-aos="fade-up" data-aos-duration="700">
             <div class="relative p-6 rounded-2xl bg-white dark:bg-[#161F35] border border-gray-200 dark:border-blue-400/20 shadow-md dark:shadow-none overflow-hidden">
               <!-- Glow effect -->
               <div class="absolute -top-10 -right-10 w-36 h-36 bg-blue-500/10 rounded-full blur-2xl pointer-events-none">
@@ -467,7 +586,7 @@
       <svg class="section-wave-front text-slate-300" viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
-          d="M0,80 C120,40 240,40 360,80 C480,120 600,120 720,80 C840,40 960,40 1080,80 C1200,120 1320,120 1440,80 L1440,120 L0,120 Z">
+          d="M0,62 C180,112 350,111 530,68 C720,22 875,13 1042,52 C1202,90 1318,91 1440,58 L1440,140 L0,140 Z">
         </path>
       </svg>
     </div>
@@ -503,36 +622,36 @@
         <!-- Skills (Image) -->
         <div class="w-full px-4">
           <div class="flex flex-wrap items-center justify-center">
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/python.svg" alt="Python" />
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/sql.svg" alt="SQL" class="h-10"/>
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/tensorflow.svg" alt="TensorFlow" />
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/pytorch.svg" alt="PyTorch"/>
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/tableau.svg" alt="Tableau" />
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/looker_studio.svg" alt="Looker Studio" />
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/google_big_query_wo_bg.png" alt="Google Big Query" />
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/power_bi.svg" alt="Power BI"/>
-            </a>
-            <a href="#" class="skills mx-3 max-w-[100px] lg:mx-6">
+            </span>
+            <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/apache_superset.png" alt="Apache Superset"/>
-            </a>
-            <a href="#" class="skills mx-3 lg:mx-6">
+            </span>
+            <span class="skills mx-3 lg:mx-6">
               <img src="dist/img/skills/clickhouse.png" alt="ClickHouse" class="h-10"/>
-            </a>
+            </span>
           </div>
         </div>
       </div>
@@ -545,7 +664,7 @@
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
-          d="M0,80 C120,40 240,40 360,80 C480,120 600,120 720,80 C840,40 960,40 1080,80 C1200,120 1320,120 1440,80 L1440,120 L0,120 Z">
+          d="M0,62 C180,112 350,111 530,68 C720,22 875,13 1042,52 C1202,90 1318,91 1440,58 L1440,140 L0,140 Z">
         </path>
       </svg>
     </div>
@@ -569,7 +688,7 @@
             <br>
             
             <div class="mb-4">
-              <div id="portfolio-tabs"
+              <div id="portfolio-tabs" role="group" aria-label="Filter projects"
                 class="flex flex-wrap justify-center gap-1 lg:gap-2 p-1 rounded-full bg-gray-100/80 dark:bg-slate-800/60 
                       border-2 border-blue-600/50 dark:border-blue-600 backdrop-blur-md w-fit mx-auto">
 
@@ -577,28 +696,28 @@
                 <button class="active tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-full 
                   text-gray-600 dark:text-gray-300 transition-all duration-300 
                   hover:-translate-y-0.5 hover:bg-blue-500/10 hover:text-blue-600 
-                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="all">
+                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="all" aria-pressed="true">
                   All
                 </button>
 
                 <button class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-full 
                   text-gray-600 dark:text-gray-300 transition-all duration-300 
                   hover:-translate-y-0.5 hover:bg-blue-500/10 hover:text-blue-600 
-                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="ml">
+                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="ml" aria-pressed="false">
                   Machine Learning
                 </button>
 
                 <button class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-full 
                   text-gray-600 dark:text-gray-300 transition-all duration-300 
                   hover:-translate-y-0.5 hover:bg-blue-500/10 hover:text-blue-600 
-                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="dashboard">
+                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="dashboard" aria-pressed="false">
                   Dashboard
                 </button>
 
                 <button class="tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-full 
                   text-gray-600 dark:text-gray-300 transition-all duration-300 
                   hover:-translate-y-0.5 hover:bg-blue-500/10 hover:text-blue-600 
-                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="da">
+                  dark:hover:bg-blue-500/20 dark:hover:text-blue-400" data-tab="da" aria-pressed="false">
                   Data Analytics
                 </button>
 
@@ -608,12 +727,12 @@
           </div>
         </div>
 
-        <div class="flex w-full flex-wrap justify-center px-2 xl:mx-auto xl:w-15/16">  
+        <div class="portfolio-grid flex w-full flex-wrap px-2 xl:mx-auto xl:w-15/16">
           <!-- ARDINI -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml da">
+          <div class="portfolio-item featured-card p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml da">
 
             <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+            <div class="featured-card-frame p-[2px] rounded-2xl bg-gradient-to-br from-blue-500/70 via-cyan-400/35 to-blue-700/50 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition duration-300">
 
               <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
                           overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
@@ -623,13 +742,13 @@
                   <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/ARDINI.webp" alt="ARDINI" />
 
                   <!-- Featured Badge -->
-                  <span class="absolute top-1 right-1 text-xs font-light px-2 py-1 rounded-full bg-yellow-400 text-yellow-700 border border-yellow-400 backdrop-blur">
-                    ★ Featured
+                  <span class="featured-badge absolute top-2 right-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950 shadow-sm dark:border-amber-400/40 dark:bg-slate-900/90 dark:text-amber-300">
+                    <span aria-hidden="true">★</span> Featured
                   </span>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://ardini-echo.com" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -641,7 +760,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     ARDINI
                   </h3>
 
@@ -673,9 +792,9 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    ARDINI is a deep learning–based system for automated analysis of echocardiography videos, designed to detect valvular heart disease with improved efficiency and accuracy. The system bridges AI and medical diagnostics to support faster and more reliable clinical decisions.
-                  </p> 
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Uses deep learning to analyze echocardiography videos for valvular heart disease, helping clinicians review cases faster.
+                  </p>
 
                 </div>
 
@@ -684,300 +803,37 @@
 
           </div>
           <!-- ARDINI -->
-
-          <!-- Vehicle Detection and Counting -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml da">
-
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
-                    <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/dXdyIdY_2vk?autoplay=1&mute=1&loop=1&playlist=dXdyIdY_2vk&controls=0&rel=0&modestbranding=1&showinfo=0"
-                      title="Vehicle Count Demo YOLOv11"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
-                      loading="lazy">
-                    </iframe>
-                  </div>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="#" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Built with care—try it! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Accelerated Vehicle Detection with OpenVINO
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Python
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      YOLOv11
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      OpenVINO
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      OpenCV
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Optimized inference of YOLOv11 for real-time vehicle detection and counting, achieving up to 3× faster performance on CPU and GPU compared to baseline models.
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- Vehicle Detection and Counting -->
-          
-          <!-- Cohort Analysis -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="da">
-
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full">
-                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/Cohort Analysis.jpg" alt="Cohort-Based Insights on Customer Loyalty" />
-                  </div>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="https://colab.research.google.com/drive/1Q6zdEb9FF319K7LDUglTlik28tLVpXh2?usp=sharing" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Crafted with code—explore! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Cohort-Based Insights on Customer Loyalty
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Python
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Pandas
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      NumPy
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Seaborn
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Understand customer behavior over time through cohort-based retention analysis segmented by join month, quarter, and initial purchase activity. Use these insights to improve customer loyalty and long-term value.
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- Cohort Analysis -->
-          
-          <!-- RFM Analysis -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="da">
-
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full">
-                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/RFM Analysis.jpg" alt="Know Your Shoppers: An RFM-Based Customer Intelligence" />
-                  </div>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="https://colab.research.google.com/drive/14zW_zVJtzaKWMh1wGkzkyDHMxQ9XgZcU?usp=sharing" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Crafted with code—explore! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Know Your Shoppers: An RFM-Based Customer Intelligence
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Python
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Pandas
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Seaborn
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      NumPy
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      SciPy
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Understand your customers better through RFM analysis to segment, target, and retain high-value users effectively.
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- RFM Analysis -->
-
-          <!-- Market Basket Analysis -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="da">
-
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full">
-                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/Market Basket Analysis.jpg" alt="Product Recommendation with Market Basket Analysis" />
-                  </div>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="https://colab.research.google.com/drive/1CgaNWktTC7pqXd4Qd2QFzbIo5DadDUTJ?usp=sharing" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Crafted with code—explore! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Product Recommendation with Market Basket Analysis
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Python
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Pandas
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      NumPy
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      NetworkX
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      MLxtend
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Boost product sales by uncovering hidden purchase patterns and recommending items based on customer buying behavior using Market Basket Analysis.
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- Market Basket Analysis -->
-
           <!-- PredictaCycle -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml da">
+          <div class="portfolio-item featured-card p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml da">
 
             <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+            <div class="featured-card-frame p-[2px] rounded-2xl bg-gradient-to-br from-blue-500/70 via-cyan-400/35 to-blue-700/50 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition duration-300">
 
               <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
                           overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
 
                 <!-- Thumbnail -->
                 <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/67dj-WsHDWY/hqdefault.jpg" alt="" loading="lazy" />
                     <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/67dj-WsHDWY?autoplay=1&mute=1&loop=1&playlist=67dj-WsHDWY&controls=0&rel=0&modestbranding=1&showinfo=0"
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/67dj-WsHDWY?autoplay=1&mute=1&loop=1&playlist=67dj-WsHDWY&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
                       title="PredictaCycle Demo"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       loading="lazy">
                     </iframe>
                   </div>
 
                   <!-- Featured Badge -->
-                  <span class="absolute top-1 right-1 text-xs font-light px-2 py-1 rounded-full bg-yellow-400 text-yellow-700 border border-yellow-400 backdrop-blur">
-                    ★ Featured
+                  <span class="featured-badge absolute top-2 right-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950 shadow-sm dark:border-amber-400/40 dark:bg-slate-900/90 dark:text-amber-300">
+                    <span aria-hidden="true">★</span> Featured
                   </span>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://predictacycle.my.id" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -989,7 +845,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     PredictaCycle
                   </h3>
 
@@ -1013,9 +869,9 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     PredictaCycle transforms Windows battery reports into actionable insights, helping users understand usage trends, capacity decline, and predict future performance with data analysis and machine learning.
-                  </p> 
+                  </p>
 
                 </div>
 
@@ -1024,9 +880,408 @@
 
           </div>
           <!-- PredictaCycle -->
+          <!-- Superstore Dashboard -->
+          <div class="portfolio-item featured-card p-2 w-full lg:w-1/2 xl:w-1/4" data-category="dashboard da">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="featured-card-frame p-[2px] rounded-2xl bg-gradient-to-br from-blue-500/70 via-cyan-400/35 to-blue-700/50 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/KtxCQEGEK3k/hqdefault.jpg" alt="" loading="lazy" />
+                    <iframe
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/KtxCQEGEK3k?autoplay=1&mute=1&loop=1&playlist=KtxCQEGEK3k&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
+                      title="Superstore Dashboard Demo"
+                      frameborder="0"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      loading="lazy">
+                    </iframe>
+                  </div>
+
+                  <!-- Featured Badge -->
+                  <span class="featured-badge absolute top-2 right-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950 shadow-sm dark:border-amber-400/40 dark:bg-slate-900/90 dark:text-amber-300">
+                    <span aria-hidden="true">★</span> Featured
+                  </span>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="https://drive.google.com/file/d/14mXSmK7h_hFCHO-wRttF9qyu1aSRTCGm/view?usp=sharing" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Crafted with code—explore! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Superstore Dashboard
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      PowerBI
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Excel
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Pandas
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Boost Superstore sales with data-driven insights! This dashboard analyzes USA supermarket sales (2021-2022) through Overview (key metrics & trends), Product (profitability & efficiency), and Customer (segmentation & buying patterns).
+                  </p>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Superstore Dashboard -->
+          <!-- Fishio -->
+          <div class="portfolio-item featured-card p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="featured-card-frame p-[2px] rounded-2xl bg-gradient-to-br from-blue-500/70 via-cyan-400/35 to-blue-700/50 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="w-full">
+                    <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/fishio.jpg" alt="Fishio" />
+                  </div>
+
+                  <!-- Featured Badge -->
+                  <span class="featured-badge absolute top-2 right-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950 shadow-sm dark:border-amber-400/40 dark:bg-slate-900/90 dark:text-amber-300">
+                    <span aria-hidden="true">★</span> Featured
+                  </span>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="https://github.com/huseinibnu/FishioAndroid" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Crafted with code—explore! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Fishio
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Kotlin
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      TensorFlow
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      OpenCV
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Confused about selecting fresh fish? Fishio can help! Simply take a photo of the fish's eye, and Fishio will determine its freshness. <b>Created by Depresso Squad</b>
+                  </p>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Fishio -->
+          
+
+          <!-- Vehicle Detection and Counting -->
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml da">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/dXdyIdY_2vk/hqdefault.jpg" alt="" loading="lazy" />
+                    <iframe
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/dXdyIdY_2vk?autoplay=1&mute=1&loop=1&playlist=dXdyIdY_2vk&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
+                      title="Vehicle Count Demo YOLOv11"
+                      frameborder="0"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      loading="lazy">
+                    </iframe>
+                  </div>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="#" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Built with care—try it! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Accelerated Vehicle Detection with OpenVINO
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Python
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      YOLOv11
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      OpenVINO
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      OpenCV
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Optimizes YOLOv11 for real-time vehicle detection, achieving up to 3× faster inference on CPU and GPU versus baseline models.
+                  </p> 
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Vehicle Detection and Counting -->
+
+          <!-- Cohort Analysis -->
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="da">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="w-full">
+                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/Cohort Analysis.webp" alt="Cohort-Based Insights on Customer Loyalty" width="1920" height="1080" loading="lazy" />
+                  </div>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="https://colab.research.google.com/drive/1Q6zdEb9FF319K7LDUglTlik28tLVpXh2?usp=sharing" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Crafted with code—explore! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Cohort-Based Insights on Customer Loyalty
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Python
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Pandas
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      NumPy
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Seaborn
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Compares customer retention by cohort and first-purchase activity to show how repeat buying changes over time.
+                  </p> 
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Cohort Analysis -->
+
+          <!-- RFM Analysis -->
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="da">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="w-full">
+                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/RFM Analysis.webp" alt="Know Your Shoppers: An RFM-Based Customer Intelligence" width="1920" height="1080" loading="lazy" />
+                  </div>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="https://colab.research.google.com/drive/14zW_zVJtzaKWMh1wGkzkyDHMxQ9XgZcU?usp=sharing" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Crafted with code—explore! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Know Your Shoppers: An RFM-Based Customer Intelligence
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Python
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Pandas
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Seaborn
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      NumPy
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      SciPy
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Understand your customers better through RFM analysis to segment, target, and retain high-value users effectively.
+                  </p> 
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- RFM Analysis -->
+
+          <!-- Market Basket Analysis -->
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="da">
+
+            <!-- Gradient Border Wrapper -->
+            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
+
+              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
+                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
+
+                <!-- Thumbnail -->
+                <div class="relative overflow-hidden">
+                  <div class="w-full">
+                      <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/Market Basket Analysis.webp" alt="Product Recommendation with Market Basket Analysis" width="1920" height="1080" loading="lazy" />
+                  </div>
+
+                  <!-- Overlay -->
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
+                    <a href="https://colab.research.google.com/drive/1CgaNWktTC7pqXd4Qd2QFzbIo5DadDUTJ?usp=sharing" target="_blank"
+                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
+                      Crafted with code—explore! ↗
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-3 flex flex-col flex-1">
+
+                  <!-- Title -->
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
+                    Product Recommendation with Market Basket Analysis
+                  </h3>
+
+                  <!-- Teknologi yang digunakan -->
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Python
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      Pandas
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      NumPy
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      NetworkX
+                    </span>
+                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
+                      MLxtend
+                    </span>
+                  </div>
+
+                  <!-- Deskripsi proyek -->
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Boost product sales by uncovering hidden purchase patterns and recommending items based on customer buying behavior using Market Basket Analysis.
+                  </p> 
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Market Basket Analysis -->
+
+
 
           <!-- Automatic Colorization -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1041,8 +1296,8 @@
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://colab.research.google.com/drive/1tXaHpmQ1UsZaySUryj5jXtjP6G9Cu22u?usp=sharing" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Crafted with code—explore! ↗
@@ -1054,7 +1309,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     Automatic Image Colorization with U-Net Autoencoder
                   </h3>
 
@@ -1078,7 +1333,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     Bring black-and-white images to life by automatically generating realistic colors using a deep learning model based on the U-Net autoencoder architecture.
                   </p> 
 
@@ -1091,7 +1346,7 @@
           <!-- Automatic Colorization -->
 
           <!-- ResBuddy -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1101,21 +1356,21 @@
 
                 <!-- Thumbnail -->
                 <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/YKuVvSlEQQ0/hqdefault.jpg" alt="" loading="lazy" />
                     <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/YYKuVvSlEQQ0?autoplay=1&mute=1&loop=1&playlist=YKuVvSlEQQ0&controls=0&rel=0&modestbranding=1&showinfo=0"
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/YKuVvSlEQQ0?autoplay=1&mute=1&loop=1&playlist=YKuVvSlEQQ0&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
                       title="ResBuddy Demo"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       loading="lazy">
                     </iframe>
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://github.com/huseinibnu/ResBuddy" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Crafted with code—explore! ↗
@@ -1127,7 +1382,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     ResBuddy
                   </h3>
 
@@ -1151,7 +1406,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     ResBuddy is an AI research assistant that extracts key insights from academic papers using RAG, DeepSeek-R1:1.5B, nomic-embed-text, ChromaDB and Streamlit, providing context-aware responses in an intuitive interface.
                   </p> 
 
@@ -1163,80 +1418,10 @@
           </div>
           <!-- ResBuddy -->
 
-          <!-- Superstore Dashboard -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="dashboard da">
 
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
-                    <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/KtxCQEGEK3k?autoplay=1&mute=1&loop=1&playlist=KtxCQEGEK3k&controls=0&rel=0&modestbranding=1&showinfo=0"
-                      title="Superstore Dashboard Demo"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
-                      loading="lazy">
-                    </iframe>
-                  </div>
-
-                  <!-- Featured Badge -->
-                  <span class="absolute top-1 right-1 text-xs font-light px-2 py-1 rounded-full bg-yellow-400 text-yellow-700 border border-yellow-400 backdrop-blur">
-                    ★ Featured
-                  </span>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="https://drive.google.com/file/d/14mXSmK7h_hFCHO-wRttF9qyu1aSRTCGm/view?usp=sharing" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Crafted with code—explore! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Superstore Dashboard
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      PowerBI
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Excel
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Pandas
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Boost Superstore sales with data-driven insights! This dashboard analyzes USA supermarket sales (2021-2022) through Overview (key metrics & trends), Product (profitability & efficiency), and Customer (segmentation & buying patterns).
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- Superstore Dashboard -->
 
           <!-- DEDEL -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1246,21 +1431,21 @@
 
                 <!-- Thumbnail -->
                 <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/vt361FyOhUc/hqdefault.jpg" alt="" loading="lazy" />
                     <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/vt361FyOhUc?autoplay=1&mute=1&loop=1&playlist=vt361FyOhUc&controls=0&rel=0&modestbranding=1&showinfo=0"
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/vt361FyOhUc?autoplay=1&mute=1&loop=1&playlist=vt361FyOhUc&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
                       title="DEDEL Demo"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       loading="lazy">
                     </iframe>
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://dedel-pubhe.streamlit.app/" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -1272,7 +1457,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     DEDEL (Deteksi Dini Elektronik)
                   </h3>
 
@@ -1299,7 +1484,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     Curious about your child's height at age 5? Try DEDEL, a machine learning-based prediction tool. It also offers resources on complementary feeding (MPASI) to raise awareness about stunting.
                   </p> 
 
@@ -1312,7 +1497,7 @@
           <!-- DEDEL -->
 
           <!-- Churn Prediction Dashboard -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml dashboard">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="ml dashboard">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1322,21 +1507,21 @@
 
                 <!-- Thumbnail -->
                 <div class="relative overflow-hidden">
-                  <div class="w-full aspect-video ">
+                  <div class="relative w-full aspect-video overflow-hidden bg-slate-950">
+                    <img class="youtube-preview absolute inset-0 h-full w-full object-cover" src="https://i.ytimg.com/vi/QP8UAvc24Rw/hqdefault.jpg" alt="" loading="lazy" />
                     <iframe
-                      class="h-full w-full object-cover"
-                      src="https://www.youtube.com/embed/QP8UAvc24Rw?autoplay=1&mute=1&loop=1&playlist=QP8UAvc24Rw&controls=0&rel=0&modestbranding=1&showinfo=0"
+                      class="h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                      data-src="https://www.youtube.com/embed/QP8UAvc24Rw?autoplay=1&mute=1&loop=1&playlist=QP8UAvc24Rw&controls=0&fs=0&disablekb=1&rel=0&playsinline=1"
                       title="Churn Prediction Dashboard Demo"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       loading="lazy">
                     </iframe>
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://public.tableau.com/views/DashboardArunika/Dashboard3?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -1348,7 +1533,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     Churn Prediction Dashboard
                   </h3>
 
@@ -1366,8 +1551,8 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Maximize your company's profits by identifying potential churn early and taking action to retain valuable customers. <b>Created by Arunika's Team</b>
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
+                    Maximize your company's profits by identifying potential churn early and taking action to retain valuable customers.  Created by Arunika's Team
                   </p> 
 
                 </div>
@@ -1379,7 +1564,7 @@
           <!-- Churn Prediction Dashboard -->
 
           <!-- Report -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="dashboard">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="dashboard">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1394,8 +1579,8 @@
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://lookerstudio.google.com/s/h4mBzvU32XU" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -1407,7 +1592,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     Market Transaction Report
                   </h3>
 
@@ -1425,7 +1610,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     Are you curious about analyzing key data and buyer trends in a market? This Market Transaction Report offering a comprehensive view of the market's performance.
                   </p> 
 
@@ -1437,72 +1622,10 @@
           </div>
           <!-- Report -->
 
-          <!-- Fishio -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="ml">
 
-            <!-- Gradient Border Wrapper -->
-            <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
-
-              <div class="group flex flex-col h-full rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700/40
-                          overflow-hidden shadow-md hover:-translate-y-1 hover:shadow-blue-500/20 transition-all duration-300">
-
-                <!-- Thumbnail -->
-                <div class="relative overflow-hidden">
-                  <div class="w-full">
-                    <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="dist/img/portfolio/fishio.jpg" alt="Fishio" />
-                  </div>
-
-                  <!-- Featured Badge -->
-                  <span class="absolute top-1 right-1 text-xs font-light px-2 py-1 rounded-full bg-yellow-400 text-yellow-700 border border-yellow-400 backdrop-blur">
-                    ★ Featured
-                  </span>
-
-                  <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
-                    <a href="https://github.com/huseinibnu/FishioAndroid" target="_blank"
-                      class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
-                      Crafted with code—explore! ↗
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Body -->
-                <div class="p-3 flex flex-col flex-1">
-
-                  <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
-                    Fishio
-                  </h3>
-
-                  <!-- Teknologi yang digunakan -->
-                  <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      Kotlin
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      TensorFlow
-                    </span>
-                    <span class="px-2 py-1 text-xs font-medium rounded-2xl bg-blue-600 text-white border border-slate-400">
-                      OpenCV
-                    </span>
-                  </div>
-
-                  <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
-                    Confused about selecting fresh fish? Fishio can help! Simply take a photo of the fish's eye, and Fishio will determine its freshness. <b>Created by Depresso Squad</b>
-                  </p> 
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-          <!-- Fishio -->
 
           <!-- Produksi Beras -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="dashboard">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="dashboard">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1517,8 +1640,8 @@
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://lookerstudio.google.com/reporting/ded513ce-1fb1-4325-aa35-de72e2ddb3d6" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -1530,7 +1653,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     Indonesia's Rice Supply and Production
                   </h3>
 
@@ -1548,7 +1671,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     Explore how we meet national food needs through an interactive map showcasing rice imports and production.
                   </p> 
 
@@ -1561,7 +1684,7 @@
           <!-- Produksi Beras -->
 
           <!-- Heart Disease -->
-          <div class="portfolio-item mb-8 p-2 w-full md:w-1/3 lg:w-1/4" data-category="dashboard">
+          <div class="portfolio-item p-2 w-full lg:w-1/2 xl:w-1/4" data-category="dashboard">
 
             <!-- Gradient Border Wrapper -->
             <div class="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/30 via-transparent to-blue-500/10 hover:from-blue-400/50 transition duration-300">
@@ -1576,8 +1699,8 @@
                   </div>
 
                   <!-- Overlay -->
-                  <div class="absolute inset-0 flex items-center justify-center 
-                              bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                  <div class="project-action-overlay absolute inset-0 flex items-center justify-center
+                              bg-black/40 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300">
                     <a href="https://public.tableau.com/views/HeartDiseaseAnalysis_17137183204880/DashboardHeartDisease?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank"
                       class="px-4 py-2 text-xs rounded-full bg-white text-black hover:bg-blue-500 hover:text-white transition">
                       Built with care—try it! ↗
@@ -1589,7 +1712,7 @@
                 <div class="p-3 flex flex-col flex-1">
 
                   <!-- Title -->
-                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug">
+                  <h3 class="text-base font-bold text-gray-800 dark:text-white mb-1 leading-snug lg:text-[15px]">
                     Heart Disease Analysis Dashboard
                   </h3>
 
@@ -1607,7 +1730,7 @@
                   </div>
 
                   <!-- Deskripsi proyek -->
-                  <p class="text-sm font-medium text-gray-500 dark:text-gray-400 text-justify">
+                  <p class="project-summary text-sm font-medium text-gray-500 dark:text-gray-400 text-left lg:text-[13px]">
                     Explore the heart disease dashboard, which offers detailed insights into heart disease. The dashboard presents key data and trends, helping you analyze risk factors and patterns for better understanding and prevention.
                   </p> 
 
@@ -1630,7 +1753,7 @@
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
-          d="M0,80 C120,40 240,40 360,80 C480,120 600,120 720,80 C840,40 960,40 1080,80 C1200,120 1320,120 1440,80 L1440,120 L0,120 Z">
+          d="M0,62 C180,112 350,111 530,68 C720,22 875,13 1042,52 C1202,90 1318,91 1440,58 L1440,140 L0,140 Z">
         </path>
       </svg>
     </div>
@@ -1725,7 +1848,7 @@
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
-          d="M0,80 C120,40 240,40 360,80 C480,120 600,120 720,80 C840,40 960,40 1080,80 C1200,120 1320,120 1440,80 L1440,120 L0,120 Z">
+          d="M0,62 C180,112 350,111 530,68 C720,22 875,13 1042,52 C1202,90 1318,91 1440,58 L1440,140 L0,140 Z">
         </path>
       </svg>
     </div>
@@ -1750,23 +1873,18 @@
 
         <form name="portfolio-contact-form">
           <div class="w-full lg:mx-auto lg:w-2/3">
-            <div class="w-full px-4 my-alert items-center justify-center rounded-lg text-primary mb-1 hidden">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="me-3 inline h-4 w-4 flex-shrink-0" viewBox="0 0 16 16">
-                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
-              </svg>
-              <div><span class="font-extrabold">Thank you very much!!!</span>  We have received your message.</div>
-            </div>
+            <p class="my-alert hidden w-full px-4 mb-4 text-center font-medium" role="status" aria-live="polite" aria-atomic="true"></p>
             <div class="mb-8 w-full px-4">
               <label for="name" class="text-base font-bold text-primary">Name</label>
-              <input type="text" placeholder="e.g. Husein Ibnu Mahmud" id="name" name="nama" class="w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+              <input type="text" placeholder="e.g. Husein Ibnu Mahmud" id="name" name="nama" autocomplete="name" required class="w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             </div>
             <div class="mb-8 w-full px-4">
               <label for="email" class="text-base font-bold text-primary">Email Address</label>
-              <input type="email" placeholder="e.g. husein.mahmud03@gmail.com" id="email" name="email" class="w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+              <input type="email" placeholder="e.g. husein.mahmud03@gmail.com" id="email" name="email" autocomplete="email" required class="w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             </div>
             <div class="mb-8 w-full px-4">
               <label for="message" class="text-base font-bold text-primary">Message</label>
-              <textarea type="email" placeholder="e.g. Hi Husein, I'd love to discuss..." id="email" name="pesan" class="h-32 w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+              <textarea placeholder="e.g. Hi Husein, I'd love to discuss..." id="message" name="pesan" required class="h-32 w-full rounded-xl bg-slate-200 p-3 text-dark focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
             </div>
             <div class="w-full px-4 flex justify-center">
               <button type="submit" class="btn-kirim w-full md:w-1/2 inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-base font-semibold text-white shadow-lg shadow-blue-400/40 transition duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/50">
@@ -1775,7 +1893,7 @@
                   ↗
                 </span>
               </button> 
-              <button type="submit" class="btn-loading w-full md:w-1/2 hidden items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-base font-semibold text-white shadow-lg shadow-blue-400/40" disabled>
+              <button type="button" class="btn-loading w-full md:w-1/2 hidden items-center justify-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-base font-semibold text-white shadow-lg shadow-blue-400/40" disabled>
                 <svg class="animate-spin h-5 w-5 mr-3 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.964 7.964 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -1795,14 +1913,14 @@
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
-          d="M0,80 C120,40 240,40 360,80 C480,120 600,120 720,80 C840,40 960,40 1080,80 C1200,120 1320,120 1440,80 L1440,120 L0,120 Z">
+          d="M0,62 C180,112 350,111 530,68 C720,22 875,13 1042,52 C1202,90 1318,91 1440,58 L1440,140 L0,140 Z">
         </path>
       </svg>
     </div>
     <!-- Wave Section END [5] -->
 
     <!-- Footer Start -->
-    <footer class="bg-slate-300 dark:bg-dark border-t border-blue-400/20 pt-12 pb-4 relative overflow-hidden">
+    <footer class="bg-slate-300 dark:bg-dark pt-12 pb-4 relative overflow-hidden">
       <div class="container">
         <!-- GRID -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12 items-center justify-items-center">
@@ -1974,102 +2092,178 @@
     </a>
     <!-- Back to top End -->
 
+    <script>
+      (() => {
+        const players = document.querySelectorAll("#portfolio iframe[data-src]");
+        const startPlayer = (frame) => {
+          frame.addEventListener("load", () => {
+            frame.classList.remove("opacity-0");
+            frame.parentElement.querySelector(".youtube-preview")?.remove();
+          }, { once: true });
+          frame.src = frame.dataset.src;
+          delete frame.dataset.src;
+        };
+
+        if ("IntersectionObserver" in window) {
+          const playerObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                startPlayer(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: "200px 0px" });
+          players.forEach((player) => playerObserver.observe(player));
+        } else {
+          players.forEach(startPlayer);
+        }
+      })();
+    </script>
+
     <script src="dist/js/script.js"></script>
 
-    <!-- Awal Script untuk menyimpan data form ke spreadsheet -->
+    <!-- Contact form feedback and submission -->
     <script>
-      const scriptURL = 'https://script.google.com/macros/s/AKfycbxBmidnzz2GKrd3mMxkQsxTVvbTBTV86GPAfrBeu1wThAa_ZywoFytU3Kk3whfrlkah/exec'
-      const form = document.forms['portfolio-contact-form'];
-      const btnKirim = document.querySelector('.btn-kirim');
-      const btnLoading = document.querySelector('.btn-loading');
-      const myAlert = document.querySelector('.my-alert');
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbxBmidnzz2GKrd3mMxkQsxTVvbTBTV86GPAfrBeu1wThAa_ZywoFytU3Kk3whfrlkah/exec';
+      const contactForm = document.forms['portfolio-contact-form'];
+      const sendButton = document.querySelector('.btn-kirim');
+      const loadingButton = document.querySelector('.btn-loading');
+      const formFeedback = document.querySelector('.my-alert');
 
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        // Ketika tombol submit di klik
-        // tampilkan tombol loading, hilangkan tombol kirim
-        btnLoading.classList.toggle('hidden');
-        btnKirim.classList.toggle('hidden');
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        formFeedback.classList.add('hidden');
+        sendButton.disabled = true;
+        sendButton.classList.add('hidden');
+        loadingButton.classList.remove('hidden');
 
-        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-          .then(response => {
-            // tampilkan tombol kirim, hilangkan tombol loading
-            btnLoading.classList.toggle('hidden');
-            btnKirim.classList.toggle('hidden');
-            // tampilkan alert
-            myAlert.classList.toggle('flex');
-            myAlert.classList.toggle('hidden');
-            // reset form
-            form.reset();
-            console.log('Success!', response)
-          })
-          .catch(error => console.error('Error!', error.message));
+        try {
+          const response = await fetch(scriptURL, {
+            method: 'POST',
+            body: new FormData(contactForm),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          contactForm.reset();
+          formFeedback.textContent = 'Thanks! Your message has been sent.';
+          formFeedback.setAttribute('role', 'status');
+          formFeedback.classList.remove('hidden', 'text-red-600');
+          formFeedback.classList.add('text-emerald-600');
+        } catch (error) {
+          console.error('Contact form submission failed:', error);
+          formFeedback.textContent = 'Your message could not be sent. Please try again or email me directly.';
+          formFeedback.setAttribute('role', 'alert');
+          formFeedback.classList.remove('hidden', 'text-emerald-600');
+          formFeedback.classList.add('text-red-600');
+        } finally {
+          loadingButton.classList.add('hidden');
+          sendButton.classList.remove('hidden');
+          sendButton.disabled = false;
+        }
       });
     </script>
-    <!-- Akhir Script untuk menyimpan data form ke spreadsheet -->
+    <!-- End contact form submission -->
 
-    <!-- Awal script aos -->
+    <!-- Scroll reveal animations; content remains visible when motion is reduced -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      const blogItems = document.querySelectorAll('.blog-item');
-      blogItems.forEach((item, i) => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.blog-item').forEach((item, index) => {
         item.dataset.aos = 'fade-down';
-        item.dataset.aosDelay = (i + 1) * 100 + '';
-        item.dataset.aosDuration = '1000';
+        item.dataset.aosDelay = Math.min(index * 80, 240);
+        item.dataset.aosDuration = '700';
       });
-
-      const images = document.querySelectorAll('.skills');
-      images.forEach((item, i) => {
+      document.querySelectorAll('.skills').forEach((item, index) => {
         item.dataset.aos = 'zoom-in-left';
-        item.dataset.aosDelay = i * 100 + '';
-        item.dataset.aosDuration = '1000';
+        item.dataset.aosDelay = Math.min(index * 50, 250);
+        item.dataset.aosDuration = '600';
       });
 
-
-      AOS.init({
-        once: true,
-      });
+      if (window.AOS) {
+        AOS.init({
+          once: true,
+          duration: 700,
+          disable: prefersReducedMotion,
+        });
+        document.documentElement.classList.add('aos-ready');
+      } else {
+        document.documentElement.classList.add('aos-unavailable');
+      }
     </script>
-    <!-- Akhir script aos -->
 
-    <!-- Awal script gsap -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <!-- Load GSAP once; keep the copy static for reduced-motion users -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
     <script>
-      function scrambleTextEffect(element, newText, duration = 2) {
-        let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        let newLength = newText.length;
-        
-        let obj = { progress: 0 };
-        gsap.to(obj, {
-          progress: 1,
-          duration: duration,
-          ease: "power2.out",
-          onUpdate: function () {
-            let scrambled = new Array(newLength)
-              .fill("")
-              .map(() => chars[Math.floor(Math.random() * chars.length)])
-              .join("");
-    
-            let revealed = Math.floor(obj.progress * newLength);
-            element.innerText = newText.substring(0, revealed) + scrambled.substring(revealed);
+      const descriptionOne = document.getElementById('animated-description-1');
+      const descriptionTwo = document.getElementById('animated-description-2');
+      const descriptionOneText = descriptionOne.textContent;
+      const descriptionTwoText = descriptionTwo.textContent;
+
+      function scrambleTextEffect(element, text, duration = 0.7) {
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        const progress = { value: 0 };
+
+        gsap.to(progress, {
+          value: 1,
+          duration,
+          ease: 'power2.out',
+          onUpdate() {
+            const revealed = Math.floor(progress.value * text.length);
+            let frame = '';
+
+            for (let index = 0; index < text.length; index += 1) {
+              frame += index < revealed ? text[index] : characters[Math.floor(Math.random() * characters.length)];
+            }
+
+            element.textContent = frame;
           },
-          onComplete: function () {
-            element.innerText = newText;
-          }
+          onComplete() {
+            element.textContent = text;
+          },
         });
       }
-    
-      document.addEventListener("DOMContentLoaded", function () {
-        let tl = gsap.timeline(); // Timeline GSAP untuk animasi berurutan
-        
-        tl.call(() => scrambleTextEffect(document.getElementById("animated-description-1"), "Unlocking the Power of Data to Drive Innovation", 3))
-          .to({}, { duration: 1 }) // Tunggu sebentar sebelum lanjut
-          .call(() => scrambleTextEffect(document.getElementById("animated-description-2"), "Transforming raw data into meaningful insights — bridging data engineering and data science to build impactful solutions.", 3));
-      });
-    </script>    
-    <!-- Akhir script gsap -->
-    
+
+      if (!prefersReducedMotion && window.gsap) {
+        const descriptionTimeline = gsap.timeline({ delay: 0.2 });
+        descriptionTimeline.call(() => scrambleTextEffect(descriptionOne, descriptionOneText));
+        descriptionTimeline.to({}, { duration: 0.7 });
+        descriptionTimeline.call(() => scrambleTextEffect(descriptionTwo, descriptionTwoText, 0.8));
+      }
+    </script>
+
+    <!-- Keep the role animation, but show a useful static role by default -->
+    <script>
+      if (!prefersReducedMotion) {
+        const roles = ['Data Engineer', 'Computer Science Graduate', 'Exploring Data Science & AI'];
+        const roleElement = document.getElementById('hero-typed-role');
+        let roleIndex = 0;
+        let characterIndex = roles[0].length;
+        let deleting = true;
+
+        function typeEffect() {
+          const role = roles[roleIndex];
+          characterIndex += deleting ? -1 : 1;
+          roleElement.textContent = role.slice(0, characterIndex);
+
+          if (deleting && characterIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+          } else if (!deleting && characterIndex === roles[roleIndex].length) {
+            deleting = true;
+            window.setTimeout(typeEffect, 1100);
+            return;
+          }
+
+          window.setTimeout(typeEffect, deleting ? 35 : 55);
+        }
+
+        window.setTimeout(typeEffect, 1100);
+      }
+    </script>
+
     <!-- Awal script tab portfolio -->
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -2094,6 +2288,7 @@
         const firstTab = document.querySelector(".tab-btn[data-tab='all']");
         if (firstTab) {
           firstTab.classList.add(...activeClasses);
+          firstTab.setAttribute("aria-pressed", "true");
         }
 
         tabButtons.forEach((button) => {
@@ -2103,10 +2298,12 @@
             tabButtons.forEach((btn) => {
               btn.classList.remove(...activeClasses);
               btn.classList.add(...inactiveClasses);
+              btn.setAttribute("aria-pressed", "false");
             });
 
             // set active
             button.classList.add(...activeClasses);
+            button.setAttribute("aria-pressed", "true");
 
             const selectedTab = button.getAttribute("data-tab");
 
@@ -2132,51 +2329,5 @@
     </script>    
     <!-- Akhir script tab portfolio -->
 
-    <!-- Awal script video predictacycle -->
-    <script>
-      const video = document.getElementById("demoVideo");
-      video.playbackRate = 3;  // set kecepatan 2x
-    </script>
-    <!-- Akhir script video predictacycle -->
-    
-    <!-- Awal script hero animation -->
-    <script>
-      const roles = [
-        "Data Engineer   ",
-        "Computer Science Graduate   ",
-        "Exploring Data Science & AI   "
-      ];
-
-      let i = 0;
-      let j = 0;
-      let currentText = "";
-      let isDeleting = false;
-
-      function typeEffect() {
-        const fullText = roles[i];
-
-        if (isDeleting) {
-          currentText = fullText.substring(0, j--);
-        } else {
-          currentText = fullText.substring(0, j++);
-        }
-
-        document.getElementById("hero-typed-role").textContent = currentText;
-
-        if (!isDeleting && j === fullText.length) {
-          isDeleting = true;
-          setTimeout(typeEffect, 1200);
-        } else if (isDeleting && j === 0) {
-          isDeleting = false;
-          i = (i + 1) % roles.length;
-          setTimeout(typeEffect, 300);
-        } else {
-          setTimeout(typeEffect, isDeleting ? 40 : 70);
-        }
-      }
-
-      typeEffect();
-    </script>
-    <!-- Akhir script hero animation -->
   </body>
 </html>

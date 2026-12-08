@@ -160,6 +160,24 @@
         display: none;
       }
 
+      #portfolio .portfolio-item .p-3 > .flex.flex-wrap.gap-2.mb-3 {
+        gap: .35rem;
+        margin-bottom: .7rem;
+      }
+
+      #portfolio .portfolio-item .p-3 > .flex.flex-wrap.gap-2.mb-3 > span {
+        padding: .2rem .5rem;
+        border: 0;
+        background: #edf3f9;
+        color: #41536b;
+        font-size: .66rem;
+      }
+
+      html.dark #portfolio .portfolio-item .p-3 > .flex.flex-wrap.gap-2.mb-3 > span {
+        background: #25344a;
+        color: #cfdae9;
+      }
+
       @media (min-width: 768px) and (max-width: 1279px) {
         #portfolio .portfolio-item {
           width: 50%;
@@ -218,6 +236,126 @@
           transition: none !important;
         }
       }
+
+      #nav-menu a {
+        position: relative;
+        transition: color .18s ease;
+      }
+      #nav-menu a.is-active {
+        color: #3988ed !important;
+      }
+      #nav-menu a.is-active::after {
+        position: absolute;
+        right: 0;
+        bottom: .2rem;
+        left: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 3.5rem;
+        border-top: 1px solid #dce1e8;
+        border-bottom: 1px solid #dce1e8;
+      }
+      .focus-item { min-width: 0; padding: 1.4rem clamp(1rem, 2.3vw, 2rem); }
+      .focus-item:first-child { padding-left: 0; }
+      .focus-item + .focus-item { border-left: 1px solid #dce1e8; }
+      .focus-meta { display: flex; align-items: baseline; gap: .35rem; margin-bottom: .6rem; }
+      .focus-number { color: #3988ed; font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
+      .focus-label { color: #7b8798; font-size: .63rem; font-weight: 750; letter-spacing: .08em; line-height: 1.5; }
+      .focus-item h3 { margin: 0 0 .4rem; color: #172235; font-size: 1rem; font-weight: 750; line-height: 1.4; }
+      .focus-item p { margin: 0; color: #687487; font-size: .82rem; line-height: 1.65; }
+      html.dark .focus-grid,
+      html.dark .focus-item + .focus-item { border-color: #344156; }
+      html.dark .focus-item h3 { color: #f8fafc; }
+      html.dark .focus-item p,
+      html.dark .focus-label { color: #a9b5c7; }
+
+      .skills-section { padding: clamp(3.5rem, 6vw, 5.5rem) 0; background: #cbd5e1; }
+      .skills-heading { margin-bottom: 2.2rem; }
+      .skills-eyebrow { margin: 0 0 .85rem; color: #8a9cc0; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .skills-title { max-width: 52rem; margin: 0; color: #172235; font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.15; }
+      .skills-title span { color: #3988ed; }
+      .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+      .skill-group { min-width: 0; padding-top: 1rem; border-top: 2px solid #c9d3df; }
+      .skill-group h3 { margin: 0 0 .55rem; color: #172235; font-size: .94rem; font-weight: 750; line-height: 1.4; }
+      .skill-group p { margin: 0; color: #5e6b7d; font-size: .85rem; line-height: 1.75; }
+      .skills-logo-list { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #dce1e8; }
+      html.dark .skills-section { background: #cbd5e1; }
+      html.dark .skills-title,
+      html.dark .skill-group h3 { color: #172235; }
+      html.dark .skills-eyebrow { color: #526075; }
+      html.dark .skill-group { border-color: #aebbc9; }
+      html.dark .skill-group p { color: #46556b; }
+      html.dark .skills-logo-list { border-color: #aebbc9; }
+
+      .wave-after-about { background: #fff; }
+      .wave-after-about .section-wave-front { color: #cbd5e1; }
+      .wave-after-skills { background: #cbd5e1; }
+      .wave-after-skills .section-wave-front { color: #f1f5f9; }
+      html.dark .wave-after-about { background: #0f172a; }
+      html.dark .wave-after-about .section-wave-front { color: #cbd5e1; }
+      html.dark .wave-after-skills { background: #cbd5e1; }
+      html.dark .wave-after-skills .section-wave-front { color: #1e293b; }
+
+      #publication { padding-top: clamp(3rem, 5vw, 4.5rem); padding-bottom: 2rem; background: #fff; }
+      #publication > .container > .w-full { margin-bottom: 1.5rem; }
+      #publication .mx-auto.mb-12 h2 { color: #536277; }
+      #publication .mx-auto.mb-12 h2 > span:first-of-type { color: #172235; }
+      #publication .mx-auto.mb-12 h2 > span:last-of-type { color: #3988ed; }
+      .education-strip {
+        display: grid;
+        grid-template-columns: 1.25fr 1.4fr .7fr .8fr;
+        gap: 1rem;
+        margin: 0 1rem 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid #dce1e8;
+        border-bottom: 1px solid #dce1e8;
+      }
+      .education-strip > div { display: flex; flex-direction: column; gap: .25rem; }
+      .education-label { color: #78869a; font-size: .67rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      .education-strip strong { color: #172235; font-size: .86rem; font-weight: 700; line-height: 1.45; }
+      html.dark #publication { background: #0f172a; }
+      html.dark #publication .mx-auto.mb-12 h2 { color: #a9b5c7; }
+      html.dark #publication .mx-auto.mb-12 h2 > span:first-of-type,
+      html.dark .education-strip strong { color: #f8fafc; }
+      html.dark .education-strip { border-color: #344156; }
+      html.dark .education-label { color: #9aa9bf; }
+      #publication .blog-item h3 { color: #172235; }
+      #publication .blog-item p { color: #536277; }
+      html.dark #publication .blog-item h3 { color: #f8fafc; }
+      html.dark #publication .blog-item p { color: #a9b5c7; }
+
+      .wave-after-portfolio { background: #f1f5f9; }
+      .wave-after-portfolio .section-wave-front { color: #fff; }
+      .wave-after-research { background: #fff; }
+      .wave-after-research .section-wave-front { color: #f1f5f9; }
+      html.dark .wave-after-portfolio { background: #1e293b; }
+      html.dark .wave-after-portfolio .section-wave-front { color: #0f172a; }
+      html.dark .wave-after-research { background: #0f172a; }
+      html.dark .wave-after-research .section-wave-front { color: #1e293b; }
+
+      @media (min-width: 768px) and (max-width: 1199px) {
+        .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 767px) {
+        .focus-grid { grid-template-columns: 1fr; margin-top: 2rem; }
+        .focus-item,
+        .focus-item:first-child { padding: 1.1rem 0; }
+        .focus-item + .focus-item { border-top: 1px solid #dce1e8; border-left: 0; }
+        html.dark .focus-item + .focus-item { border-top-color: #344156; }
+        .skills-section { padding: 3rem 0; }
+        .skills-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+        .skills-logo-list { margin-top: 2rem; }
+        .education-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; margin-inline: 1rem; }
+      }
     </style>
   </head>
 
@@ -255,7 +393,7 @@
             >
               <ul class="block lg:flex">
                 <li class="group">
-                  <a href="#home" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Home</a>
+                  <a href="#home" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white is-active" aria-current="location">Home</a>
                 </li>
                 <li class="group">
                   <a href="#about" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">About Me</a>
@@ -264,10 +402,10 @@
                   <a href="#skills" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Skills</a>
                 </li>
                 <li class="group">
-                  <a href="#portfolio" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Portfolio</a>
+                  <a href="#portfolio" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Projects</a>
                 </li>
                 <li class="group">
-                  <a href="#publication" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Publications</a>
+                  <a href="#publication" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Education &amp; Research</a>
                 </li>
                 <li class="group">
                   <a href="#contact" class="mx-4 flex py-2 text-base text-dark group-hover:text-primary dark:text-white">Contact</a>
@@ -455,24 +593,21 @@
             <h2 class="text-sm font-semibold text-[#8A9CC0] md:text-base">
               About Me
               <span class="mt-1 block text-2xl font-bold text-dark dark:text-white lg:text-3xl">
-                <span>Turning Data into</span>
+                <span>Engineering with</span>
               </span>
               <span class="mt-1 block text-2xl font-bold text-[#64B3F4] lg:text-3xl">
-                <span>Decisions that Matter</span>
+                <span>purpose and context.</span>
               </span>
             </h2>
             
-            <p class="max-w-xl text-justify text-sm md:text-base font-medium text-gray-500 dark:text-gray-400">I focus on building data-driven solutions and exploring deep learning for real-world applications. Throughout my journey, I’ve worked with  
-              <span class=" dark:text-gray-300 font-semibold">Python</span>, 
-              <span class=" dark:text-gray-300 font-semibold">Data Science</span>, and 
-              <span class=" dark:text-gray-300 font-semibold">Artificial Intelligence</span> 
-               — developing projects that connect theory with practical use. From data preprocessing and model optimization to explainable AI,
-
-              I aim to transform data into meaningful insights that support better decision-making. Currently seeking opportunities as an 
-              <span class=" dark:text-gray-300 font-semibold">AI Engineer</span>, 
-              <span class=" dark:text-gray-300 font-semibold">Data Analyst</span>, or 
-              <span class=" dark:text-gray-300 font-semibold">Data Scientist</span>.
-            </p>
+            <div class="max-w-xl text-sm font-medium leading-relaxed text-gray-500 dark:text-gray-400 md:text-base">
+              <p class="mb-4">
+                I’m a Computer Science graduate with professional experience in data engineering and hands-on experience in AI, computer vision, and analytics. I enjoy turning complex data and real-world problems into practical solutions through reliable data pipelines, machine learning, and analytical applications.
+              </p>
+              <p>
+                I value continuous learning, thoughtful problem-solving, and building technology that creates meaningful impact. I'm always looking for opportunities to grow, contribute, and make a difference.
+              </p>
+            </div>
           </div>
 
           <div class="w-full px-4 lg:w-1/2" data-aos="fade-up" data-aos-duration="700">
@@ -489,12 +624,12 @@
 
               <!-- Title -->
               <h3 class="mb-4 text-2xl font-semibold text-dark dark:text-white pt-2 lg:text-3xl">
-                Let’s collaborate! 🤝
+                Let’s build something meaningful together.
               </h3>
 
               <!-- Description -->
-              <p class="mb-6 text-sm md:text-base text-justify font-medium text-gray-500 dark:text-gray-400">
-                Create something impactful together! Thank you for visiting my portfolio. I'm always open to exciting opportunities, collaborations, or just a conversation about data and AI. Feel free to reach out!
+              <p class="mb-6 text-sm md:text-base font-medium leading-relaxed text-gray-500 dark:text-gray-400">
+                I'm open to new opportunities, technical collaborations, and interesting projects across data engineering and AI. Have an idea or opportunity in mind? Feel free to reach out. I'd love to connect!
               </p>
 
               <!-- Social Media -->
@@ -578,11 +713,31 @@
 
         </div>
       </div>
+
+      <div class="container">
+        <div class="focus-grid" aria-label="Professional focus areas">
+          <article class="focus-item">
+            <div class="focus-meta"><span class="focus-number">01</span><span class="focus-label">— DATA ENGINEERING</span></div>
+            <h3>Data Engineering</h3>
+            <p>Building data pipelines, ingestion workflows, and analytical data systems using modern data technologies.</p>
+          </article>
+          <article class="focus-item">
+            <div class="focus-meta"><span class="focus-number">02</span><span class="focus-label">— AI &amp; COMPUTER VISION</span></div>
+            <h3>AI &amp; Computer Vision</h3>
+            <p>Developing machine-learning and computer-vision solutions, from model experimentation and evaluation to practical application prototypes.</p>
+          </article>
+          <article class="focus-item">
+            <div class="focus-meta"><span class="focus-number">03</span><span class="focus-label">— ANALYTICS &amp; INTELLIGENT SYSTEMS</span></div>
+            <h3>Analytics &amp; Intelligent Systems</h3>
+            <p>Creating interactive dashboards, data-driven applications, and exploring AI-powered systems to make complex information more accessible.</p>
+          </article>
+        </div>
+      </div>
     </section>
     <!-- About Section End -->
 
     <!-- Wave Section Start [1] -->
-    <div class="section-wave bg-white dark:bg-dark" aria-hidden="true">
+    <div class="section-wave bg-white dark:bg-dark wave-after-about" aria-hidden="true">
       <svg class="section-wave-front text-slate-300" viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
           fill="currentColor"
@@ -593,34 +748,33 @@
     <!-- Wave Section END [1] -->
 
     <!-- Skills Section Start -->
-    <section id="skills" class="relative pt-16 pb-8 bg-slate-300">
+    <section id="skills" class="skills-section">
       <div class="container">
-        <!-- Skills (Text) -->
-        <div class="w-full px-4">
-          <div class="mx-auto mb-8 text-center">
-            <h2 class="text-sm font-semibold text-[#8A9CC0] md:text-base">
-              Technical Skills
-              <span class="mt-1 block text-2xl font-bold text-slate-600 dark:text-dark lg:text-3xl">
-                <span>From Data Wrangling to Model Deployment</span>
-              </span>
-              <span class="mt-1 block text-2xl font-bold text-[#64B3F4] lg:text-3xl">
-                <span>Python | Java | JavaScript | SQL | BI Tools</span>
-              </span>
-            </h2>
-          
-            <br>
-            <ul class="text-md font-medium text-secondary md:text-lg">
-              <li><b>Programming</b>: Python (Pandas, NumPy, Flask, OpenCV), SQL, Java, JavaScript (HTML, CSS)</li>
-              <li class="mt-2"><b>Machine Learning & Deep Learning</b>: Computer Vision, NLP, Scikit-Learn, TensorFlow, Keras, PyTorch, HuggingFace, Ollama (LLM Serving)</li>
-              <li class="mt-2"><b>Data Visualization & Analytics</b>: Superset, ClickHouse, Tableau, Power BI, Looker Studio, Excel</li>
-              <li class="mt-2"><b>Model Deployment & MLOps</b>: Flask, FastAPI, Git, Streamlit, TensorFlow Lite (TFLite), LangChain (LLM Apps)</li>
-              <li class="mt-2"><b>Optimization & Hardware Acceleration</b>: CUDA (GPU Computing), OpenVINO</li>
-            </ul>
-          </div>
+        <div class="skills-heading">
+          <p class="skills-eyebrow">Technical Toolkit</p>
+          <h2 class="skills-title">Tools used to <span>solve real problems.</span></h2>
         </div>
-        
-        <!-- Skills (Image) -->
-        <div class="w-full px-4">
+
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>Programming &amp; data</h3>
+            <p>Python · SQL · Pandas · NumPy · JavaScript</p>
+          </article>
+          <article class="skill-group">
+            <h3>AI &amp; computer vision</h3>
+            <p>PyTorch · TensorFlow · OpenCV · YOLO · ConvNeXt · BiLSTM · Scikit-learn</p>
+          </article>
+          <article class="skill-group">
+            <h3>Data engineering &amp; BI</h3>
+            <p>ClickHouse · Apache Superset · Tableau · Power BI · Looker Studio · Kestra · ETL workflows</p>
+          </article>
+          <article class="skill-group">
+            <h3>Applications &amp; deployment</h3>
+            <p>Flask · FastAPI · Streamlit · Ollama · LangChain · OpenVINO</p>
+          </article>
+        </div>
+
+        <div class="skills-logo-list" aria-label="Technology logos">
           <div class="flex flex-wrap items-center justify-center">
             <span class="skills mx-3 max-w-[100px] lg:mx-6">
               <img src="dist/img/skills/python.svg" alt="Python" />
@@ -659,7 +813,7 @@
     <!-- Skills Section End -->
 
     <!-- Wave Section Start [2] -->
-    <div class="section-wave bg-slate-300" aria-hidden="true">
+    <div class="section-wave bg-slate-300 wave-after-skills" aria-hidden="true">
       <svg class="section-wave-front text-slate-100 dark:text-slate-800"
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
@@ -676,12 +830,12 @@
         <div class="w-full px-4">
           <div class="mx-auto mb-12 max-w-xl text-center">
             <h2 class="text-sm font-semibold text-[#8A9CC0] md:text-base">
-              Portfolio
+              Projects
               <span class="mt-1 block text-2xl font-bold text-dark dark:text-white lg:text-3xl">
-                <span>Selected Work</span>
+                <span>Projects built to solve</span>
               </span>
               <span class="mt-1 block text-2xl font-bold text-[#64B3F4] lg:text-3xl">
-                <span>Latest Project</span>
+                <span>practical problems</span>
               </span>
             </h2>
             
@@ -1748,7 +1902,7 @@
     <!-- Portfolio Section End -->
 
     <!-- Wave Section Start [3] -->
-    <div class="section-wave bg-slate-100 dark:bg-slate-800" aria-hidden="true">
+    <div class="section-wave wave-after-portfolio bg-slate-100 dark:bg-slate-800" aria-hidden="true">
       <svg class="section-wave-front text-slate-300 dark:text-dark"
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
@@ -1765,15 +1919,22 @@
         <div class="w-full px-4">
           <div class="mx-auto mb-12 max-w-xl text-center">
             <h2 class="text-sm font-semibold text-[#8A9CC0] md:text-base">
-              Publications & Blog
+              Education &amp; Research
               <span class="mt-1 block text-2xl font-bold text-dark dark:text-white lg:text-3xl">
-                <span>Insights & Articles</span>
+                <span>Computer Science, USU</span>
               </span>
               <span class="mt-1 block text-2xl font-bold text-[#64B3F4] lg:text-3xl">
-                <span>Latest Posts</span>
+                <span>Research &amp; publications</span>
               </span>
             </h2>
           </div>
+        </div>
+
+        <div class="education-strip" aria-label="Education details">
+          <div><span class="education-label">Degree</span><strong>Bachelor of Computer Science</strong></div>
+          <div><span class="education-label">University</span><strong>Universitas Sumatera Utara</strong></div>
+          <div><span class="education-label">GPA</span><strong>3.92 / 4.00</strong></div>
+          <div><span class="education-label">Graduated</span><strong>June 2025</strong></div>
         </div>
 
         <div class="flex flex-wrap">
@@ -1843,7 +2004,7 @@
     <!-- Publication Section End -->
 
     <!-- Wave Section Start [4] -->
-    <div class="section-wave bg-slate-300 dark:bg-dark" aria-hidden="true">
+    <div class="section-wave wave-after-research bg-slate-300 dark:bg-dark" aria-hidden="true">
       <svg class="section-wave-front text-slate-100 dark:text-slate-800"
           viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path
@@ -1939,9 +2100,14 @@
             </div>
 
             <!-- Tagline -->
-            <p class="text-sm text-gray-700 dark:text-gray-400 max-w-sm mx-auto md:mx-0 leading-relaxed mb-6">
-              Data Engineer & AI Enthusiast — Building data-driven solutions that turn raw data into meaningful impact.
-            </p>
+            <div class="mx-auto mb-6 max-w-sm text-center">
+              <h3 class="mb-2 text-sm font-bold tracking-wide text-dark dark:text-white">
+                Data Engineer <span class="text-primary">|</span> AI &amp; Computer Vision
+              </h3>
+              <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-400">
+                Building data-driven systems and intelligent applications through data engineering, machine learning, and analytics.
+              </p>
+            </div>
 
             <!-- Social -->
             <div class="flex justify-center gap-3">
@@ -2052,14 +2218,14 @@
               <li>
                 <a href="#portfolio" class="flex items-center justify-center gap-2 hover:text-blue-500 transition">
                   <span class="w-1 h-1 rounded-full bg-blue-400/40"></span>
-                  Portfolio
+                  Projects
                 </a>
               </li>
 
               <li>
                 <a href="#publication" class="flex items-center justify-center gap-2 hover:text-blue-500 transition">
                   <span class="w-1 h-1 rounded-full bg-blue-400/40"></span>
-                  Publications
+                  Education &amp; Research
                 </a>
               </li>
 

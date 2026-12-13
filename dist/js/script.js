@@ -3,6 +3,7 @@ function updateScrollControls() {
   const header = document.querySelector('header');
   const fixedNav = header.offsetTop;
   const toTop = document.querySelector('#to-top');
+  const homeSection = document.querySelector('#home');
 
   if (window.scrollY > fixedNav) {
     header.classList.add('navbar-fixed');
@@ -10,7 +11,8 @@ function updateScrollControls() {
     header.classList.remove('navbar-fixed');
   }
 
-  if (window.scrollY > 360) {
+  const hasPassedHome = homeSection && homeSection.getBoundingClientRect().bottom <= 0;
+  if (hasPassedHome) {
     toTop.classList.remove('hidden');
     toTop.classList.add('flex');
   } else {

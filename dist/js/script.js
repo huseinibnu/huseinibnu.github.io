@@ -1,19 +1,26 @@
-// Navbar Fixed
-window.onscroll = function () {
+// Keep the back-to-top control hidden near the top of the page.
+function updateScrollControls() {
   const header = document.querySelector('header');
   const fixedNav = header.offsetTop;
   const toTop = document.querySelector('#to-top');
 
-  if (window.pageYOffset > fixedNav) {
+  if (window.scrollY > fixedNav) {
     header.classList.add('navbar-fixed');
+  } else {
+    header.classList.remove('navbar-fixed');
+  }
+
+  if (window.scrollY > 360) {
     toTop.classList.remove('hidden');
     toTop.classList.add('flex');
   } else {
-    header.classList.remove('navbar-fixed');
     toTop.classList.remove('flex');
     toTop.classList.add('hidden');
   }
-};
+}
+
+window.addEventListener('scroll', updateScrollControls, { passive: true });
+updateScrollControls();
 
 // Hamburger
 const hamburger = document.querySelector('#hamburger');
